@@ -1,8 +1,7 @@
 # Requirements — one-time setup on a new laptop
 
 1. Extract the project ZIP to a folder you'll keep (e.g. Desktop).
-2. Copy `.env.example` to `.env` and paste in the `DEEPSEEK_API_KEY` value
-   (get this from whoever manages the DeepSeek account).
+2. No API key is needed. `.env` is created automatically from `.env.example`.
 3. Double-click `SETUP.bat`.
 
 That's it. `SETUP.bat` automatically installs everything the tool needs

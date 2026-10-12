@@ -64,25 +64,9 @@ echo.
 echo [Setup] Core programs ready. Refreshing this window's PATH...
 call :refresh_path
 
-if not exist ".env" (
-    if exist ".env.example" (
-        echo.
-        echo [Setup] Creating your .env file from the template...
-        copy /y ".env.example" ".env" >nul
-        echo.
-        echo ============================================
-        echo  ACTION NEEDED
-        echo ============================================
-        echo Open the new .env file in this folder with Notepad, find the
-        echo line that starts with DEEPSEEK_API_KEY=, and paste your API
-        echo key right after the = sign. Save the file, then run this
-        echo SETUP.bat again ^(or start.bat next time^).
-        echo.
-        notepad ".env"
-        pause
-        exit /b 0
-    )
-)
+REM No API key is needed any more (the tool runs on Google AI Mode only), so
+REM the settings file is just created from the template -- no stop to ask.
+if not exist ".env" if exist ".env.example" copy /y ".env.example" ".env" >nul
 
 echo.
 echo [Setup] Handing off to start.bat...

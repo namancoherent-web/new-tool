@@ -20,38 +20,18 @@ getting new versions — see the "Getting updates" section below.
 
 ---
 
-## Step 2 — Add your API key
-
-1. Inside the project folder, find the file named `.env.example`.
-2. Make a copy of it, and rename the copy to exactly `.env` (no ".example"
-   at the end — if Windows is hiding file extensions, name it `.env` and
-   ignore any warning about changing the extension).
-3. Open `.env` in Notepad.
-4. Find the line that says `DEEPSEEK_API_KEY=` and paste your key right
-   after the `=` sign, with no spaces. Whoever set this up for you will
-   give you this key — treat it like a password, don't share it.
-5. Save and close the file.
-
-(If you skip this step, that's fine too — `SETUP.bat` will pause and open
-this file for you automatically the first time you run it.)
-
----
-
-## Step 3 — Run SETUP.bat
+## Step 2 — Run SETUP.bat
 
 1. Double-click `SETUP.bat`.
 2. It will check your laptop for everything it needs (Git, Python,
    Node.js, Chromium) and silently install anything missing — you don't
    need to click through any installers yourself. **The first run can
    take several minutes** — don't close the window, even if it looks like
-   nothing is happening for a while.
-3. If you didn't already add your API key in Step 2, a Notepad window
-   will open asking you to paste it in — do that, save, close Notepad,
-   then run `SETUP.bat` again.
-4. Once everything's installed, it automatically opens the tool — two new
+   nothing is happening for a while. No API key is needed.
+3. Once everything's installed, it automatically opens the tool — two new
    windows will appear (leave both running) and your web browser will
    open to the sign-in page.
-5. Enter your email and click sign in — no password needed.
+4. Enter your email and click sign in — no password needed.
 
 You're in. **From now on, just double-click `start.bat`** (not
 `SETUP.bat`) — it skips the install checks and opens in a few seconds.
@@ -84,7 +64,7 @@ When told a new version is ready:
 3. Wait for it to say "Update complete."
 4. Double-click `start.bat` as usual.
 
-Your `.env` file (API key) is never touched by an update — everything else
+Your `.env` settings file is never touched by an update — everything else
 in the folder gets replaced with the latest version, so don't save your own
 files inside this folder.
 
