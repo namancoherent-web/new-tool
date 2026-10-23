@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 # to confirm from the running app (no git command needed) whether a given
 # laptop is actually on the latest code after running update.bat -- printed
 # loudly at startup and exposed via /api/health.
-BUILD_VERSION = "2026-10-23-01-browser-errors-shown-no-powershell"
+BUILD_VERSION = "2026-10-23-02-exports-fixed"
 logger.info("=" * 60)
 logger.info("Market Universe Finder API starting -- BUILD_VERSION: %s", BUILD_VERSION)
 logger.info("=" * 60)

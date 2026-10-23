@@ -344,7 +344,13 @@ def run_universe_search(
         final_companies = final_companies[:cap]
 
     report("Exporting", f"{len(final_companies)} final companies")
-    basename = f"{_slugify(market_name)}_{_slugify(geography)}_{_slugify(category_prompt)}"
+    # The run's start time is part of the name: with market + geography
+    # alone, a second run of the same market overwrote the first one's files
+    # (its Download buttons then served the new run's data), and if the
+    # earlier XLSX was still open in Excel, Windows' file lock made the
+    # export -- and the whole finished run -- fail.
+    stamp = time.strftime("%Y-%m-%d_%H%M%S", time.localtime(start))
+    basename = f"{_slugify(market_name) or 'market'}_{_slugify(geography) or 'global'}_{stamp}"
     output_paths = export_all(final_companies, market_name, geography, CONFIG.outputs_dir, basename)
 
     duration = time.time() - start
