@@ -519,6 +519,17 @@ def _run_one_attempt(query: str, attempt_label: str) -> tuple[str, list]:
             # attempt is abandoned instead.
             logger.warning("%s: bot check could not be cleared -- abandoning this attempt", attempt_label)
             return attempt_label, []
+        except google_ai_mode.BrowserStartError as e:
+            # Could be a one-off (a busy laptop, a locked profile); a version
+            # mismatch or a blocked driver download fails every time, so after
+            # the retries it is raised and stops discovery with its message.
+            other_failures += 1
+            if other_failures < OTHER_ERROR_ATTEMPTS:
+                logger.warning("%s: browser did not start (%d/%d): %s -- retrying",
+                               attempt_label, other_failures, OTHER_ERROR_ATTEMPTS, e)
+                time.sleep(GENERATION_FAILED_PAUSE_SECONDS)
+                continue
+            raise
         except google_ai_mode.ChromiumNotFoundError:
             raise
         except Exception as e:

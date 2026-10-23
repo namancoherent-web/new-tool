@@ -672,6 +672,13 @@ class ChromiumNotFoundError(RuntimeError):
     to explain why."""
 
 
+class BrowserStartError(ChromiumNotFoundError):
+    """Chromium is installed but Selenium could not start it (e.g. a
+    chromedriver/Chromium version mismatch, or the chromedriver download
+    blocked by the network). A subclass of ChromiumNotFoundError so that,
+    after retries, it stops the run the same way with the real reason."""
+
+
 class CaptchaBlockedError(RuntimeError):
     """Raised when Google shows a bot-check/CAPTCHA wall that the solver
     extension could not clear. Deliberately distinct from the other errors:
@@ -736,9 +743,17 @@ def search(query: str, headless: bool = False, profile_dir: str | None = None) -
             "manually from https://www.chromium.org/getting-involved/download-chromium/"
         )
 
-    scraper = None
+    # A browser that cannot start is not "AI Mode returned nothing": swallowing
+    # it here made every attempt quietly return 0 and a whole run end as
+    # "Done -- 0 companies" with no reason shown (a user laptop, Vegan
+    # Proteins / Global). Raised instead, so the caller can retry and then
+    # stop the run with the real message.
     try:
         scraper = GoogleAIModeScraper(headless=headless, verbose=False, profile_dir=profile_dir)
+    except Exception as e:
+        raise BrowserStartError(f"The Chromium browser could not be started: {e}") from e
+
+    try:
         result = scraper.ask_ai_mode(query)
     except Exception as e:
         logger.warning("Google AI Mode query failed for %r: %s", query, e)

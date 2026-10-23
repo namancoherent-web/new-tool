@@ -59,6 +59,21 @@ def _detect_chromium_version(binary_path: str) -> str | None:
     chromedriver also being fetched, breaking every browser launch until
     someone notices and manually intervenes -- confirmed as a real failure
     mode, not theoretical."""
+    # First choice: Chromium keeps its files in a sibling folder named after
+    # its exact version (Application\152.0.7977.83\). Reading that needs no
+    # subprocess -- PowerShell can be blocked or slow on company laptops,
+    # and a failed lookup here meant the newest chromedriver was fetched,
+    # which does not start an older Chromium, so every attempt failed.
+    try:
+        import re as _re
+
+        app_dir = Path(binary_path).parent
+        versions = [d.name for d in app_dir.iterdir()
+                    if d.is_dir() and _re.fullmatch(r"\d+\.\d+\.\d+\.\d+", d.name)]
+        if versions:
+            return max(versions, key=lambda v: tuple(int(x) for x in v.split(".")))
+    except Exception:
+        pass
     try:
         import subprocess
 
